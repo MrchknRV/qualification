@@ -1,0 +1,25 @@
+<header class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-lg border-b border-gold/20">
+    <nav class="container mx-auto px-8 py-6 flex justify-between items-center">
+        <a href="{% url 'home' %}" class="logo text-5xl text-gold tracking-widest hover:opacity-80 transition">
+            Senza Fretta
+        </a>
+
+        <div class="navigate">
+            <div><a href="{% url 'home' %}"
+                    class="nav-btn {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Главная</a>
+            </div>
+            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'about' %}active{% endif %}">О ресторане</a></div>
+            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Меню</a></div>
+            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Бронирование</a></div>
+
+            {% if user.is_authenticated %}
+            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Кабинет</a></div>
+            <div><a href="#" class="nav-btn ">Выйти</a></div>
+
+            {% else %}
+            <div><a href="#" class="nav-btn nav-btn-filled">Войти</a></div>
+            {% endif %}
+        </div>
+
+    </nav>
+</header>

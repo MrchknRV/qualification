@@ -1,0 +1,36 @@
+[project]
+name = "qualification"
+version = "0.1.0"
+description = ""
+authors = [
+    { name = "mrchkn.r", email = "rodionmarochkin32@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django (>=6.0,<7.0)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "pillow (>=12.1.0,<13.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+lint = [
+    "black (>=25.12.0,<26.0.0)",
+    "isort (>=7.0.0,<8.0.0)"
+]
+dev = [
+    "ipython (>=9.9.0,<10.0.0)"
+]
+
+[tool.black]
+line-length = 119
+exclude = "venv"
+
+[tool.isort]
+line_length = 119

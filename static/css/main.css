@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --dark: #0a0a0a;
+    --dark-secondary: #121212;
+    --gold: #D4AF37;
+    --gold-hover: #f0d17a;
+    --text-light: #e5e5e5;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 3.25rem;
+    background: linear-gradient(to right, var(--gold), #e8c670);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--gold);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.4s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.bg-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/hero2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+}
+
+.btn-primary, .btn-outline {
+    display: inline-block;
+    padding: 16px 40px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    margin: 0 15px;
+}
+
+.btn-primary {
+    background-color: var(--gold);
+    color: var(--dark);
+}
+
+.btn-primary:hover {
+    background-color: var(--gold-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+}
+
+.btn-outline:hover {
+    background-color: var(--gold);
+    color: var(--dark);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+footer {
+    background-color: var(--dark-secondary);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 60px 0 40px;
+    text-align: center;
+}
+
+header {
+    transition: background-color 0.3s ease;
+}
+
+header:hover {
+    background-color: var(--dark) !important;
+}
+
+.nav-btn {
+    color: var(--text-light);
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 10px 24px;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+    font-weight: 500;
+}
+
+.nav-btn:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+
+.nav-btn.active {
+    color: var(--gold);
+    border-color: var(--gold);
+    background-color: rgba(212, 175, 55, 0.12);
+}
+
+
+.nav-btn-filled {
+    background-color: var(--gold);
+    color: var(--dark);
+}
+
+.nav-btn-filled:hover {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+}
+
+.navigate {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
