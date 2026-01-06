@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Меню — Senza Fretta{% endblock %}
+
+{% block content %}
+<section class="bg-menu-hero h-screen flex items-center justify-center text-center relative">
+    <div class="container mx-auto px-8 relative z-10">
+        <h1 class="hero-title text-gold">Наше Меню</h1>
+        <p class="hero-subtitle">Традиционные блюда по рецептам семьи Беллучи</p>
+    </div>
+    <div class="absolute inset-0 bg-black/70"></div>
+</section>
+
+<section class="py-24 bg-dark">
+    <div class="container mx-auto px-8 max-w-7xl">
+        {% if categories %}
+            {% for category in categories %}
+                <h2 class="text-5xl font-serif text-gold text-center mb-16">{{ category.name }}</h2>
+                <div class="grid md:grid-cols-3 gap-12 mb-32">
+                    {% for item in category.items.all %}
+                        {% if item.is_available %}
+                            <div class="dish-card">
+                                {% if item.image %}
+                                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="dish-img">
+                                {% else %}
+                                    <div class="dish-img bg-dark-secondary flex items-center justify-center text-gold/50 text-xl">Нет фото</div>
+                                {% endif %}
+                                <h3 class="text-2xl text-gold mt-6">{{ item.name }}</h3>
+                                {% if item.description %}
+                                    <p class="text-light/80 mt-4">{{ item.description }}</p>
+                                {% endif %}
+                                <p class="text-3xl text-gold mt-6">{{ item.price }} ₽</p>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-center text-3xl text-light/60 py-20">Меню временно недоступно. Скоро появятся блюда!</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
