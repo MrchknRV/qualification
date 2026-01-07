@@ -1,7 +1,7 @@
-from django.db import models
-from accounts.models import User
 from django.core.validators import MinValueValidator
-from django.utils import timezone
+from django.db import models
+
+from accounts.models import User
 
 
 class Table(models.Model):
