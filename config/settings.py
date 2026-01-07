@@ -71,11 +71,10 @@ DATABASES = {
         "NAME": os.getenv("DATABASE_NAME", "senza_fretta"),
         "USER": os.getenv("DATABASE_USER"),
         "PASSWORD": os.getenv("DATABASE_PASSWORD"),
-        "HOST": os.getenv("DATABASE_HOST", "localhost"),
+        "HOST": os.getenv("DATABASE_HOST_PROD" if os.getenv("DOCKER_ENV") else os.getenv("DATABASE_HOST_TEST")),
         "PORT": os.getenv("DATABASE_PORT", "5432"),
     }
 }
-
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
