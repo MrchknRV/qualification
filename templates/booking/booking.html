@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Бронирование — Senza Fretta{% endblock %}
+
+{% block content %}
+<section class="bg-booking-hero h-screen flex items-center justify-center text-center relative">
+    <div class="container mx-auto px-8 relative z-10">
+        <h1 class="hero-title text-gold">Забронировать столик</h1>
+        <p class="hero-subtitle">Выберите удобную дату и время</p>
+    </div>
+    <div class="absolute inset-0 bg-black/70"></div>
+</section>
+
+<section class="py-20 bg-dark">
+    <div class="container mx-auto px-8 max-w-6xl">
+        <div class="bg-dark-secondary rounded-2xl border border-gold/20 shadow-2xl p-10 md:p-16">
+            <form method="get" class="grid md:grid-cols-3 gap-8 mb-16">
+                <div>
+                    <label class="block text-gold text-xl mb-4 font-medium">Дата</label>
+                    <input type="date" name="date" min="{{ today }}" value="{{ selected_date }}"
+                           class="w-full px-6 py-4 bg-dark/90 border border-gold/30 rounded-xl text-light focus:border-gold focus:outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-gold text-xl mb-4 font-medium">Время</label>
+                    <select name="time"
+                            class="w-full px-6 py-4 bg-dark/90 border border-gold/30 rounded-xl text-light focus:border-gold focus:outline-none transition">
+                        <option value="">— Выберите время —</option>
+                        {% for slot in time_slots %}
+                        <option value="{{ slot }}" {% if selected_time == slot %}selected{% endif %}>
+                            {{ slot }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit"
+                            class="btn-primary w-full py-5 text-xl font-medium hover:scale-105 transition transform">
+                        Показать столики
+                    </button>
+                </div>
+            </form>
+
+            {% if available_tables %}
+            <h2 class="text-4xl font-serif text-gold text-center mb-12">
+                Доступные столики на {{ selected_date|date:"d E Y" }} в {{ selected_time }}
+            </h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                {% for table in available_tables %}
+                <div class="dish-card p-10 text-center hover:border-gold hover:shadow-2xl transition-all duration-300">
+                    <h3 class="text-3xl font-serif text-gold mb-4">Столик №{{ table.number }}</h3>
+                    <p class="text-2xl text-light mb-4">{{ table.seats }} мест</p>
+                    {% if table.description %}
+                    <p class="text-light/80 italic mb-8">{{ table.description }}</p>
+                    {% endif %}
+                    <a href="{% url 'booking:booking_create' %}?date={{ selected_date }}&time={{ selected_time }}&table={{ table.id }}"
+                       class="btn-primary inline-block px-12 py-5 text-xl mt-6 hover:scale-105 transition">
+                        Забронировать этот столик
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-20">
+                <p class="text-3xl text-light/80 mb-8">Выберите дату и время, чтобы увидеть доступные столики</p>
+            </div>
+            {% endif %}
+
+            <div class="text-center mt-16">
+                <a href="{% url 'booking:booking_create' %}" class="btn-outline text-xl px-14 py-5">
+                    Перейти к полной форме бронирования
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

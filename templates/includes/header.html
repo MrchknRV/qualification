@@ -11,7 +11,8 @@
 
             <div><a href="{% url 'core:menu' %}"
                     class="nav-btn {% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Меню</a></div>
-            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Бронирование</a>
+            <div><a href="{% url 'booking:booking' %}"
+                    class="nav-btn {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Бронирование</a>
             </div>
             <div><a href="{% url 'about' %}"
                     class="nav-btn {% if request.resolver_match.url_name == 'about' %}active{% endif %}">О ресторане</a>

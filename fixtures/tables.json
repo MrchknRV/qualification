@@ -1,0 +1,92 @@
+[
+  {
+    "model": "booking.table",
+    "pk": 1,
+    "fields": {
+      "number": 1,
+      "seats": 2,
+      "description": "Романтический столик у окна с видом на улицу"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 2,
+    "fields": {
+      "number": 2,
+      "seats": 2,
+      "description": "Уютный уголок рядом с барной стойкой"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 3,
+    "fields": {
+      "number": 3,
+      "seats": 4,
+      "description": "Семейный столик в центре зала"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 4,
+    "fields": {
+      "number": 4,
+      "seats": 4,
+      "description": "Столик у камина — идеально для прохладных вечеров"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 5,
+    "fields": {
+      "number": 5,
+      "seats": 6,
+      "description": "Большой стол для компании, рядом с живыми растениями"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 6,
+    "fields": {
+      "number": 6,
+      "seats": 6,
+      "description": "VIP-столик в отдельной зоне с мягким освещением"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 7,
+    "fields": {
+      "number": 7,
+      "seats": 8,
+      "description": "Праздничный стол для большой компании или дня рождения"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 8,
+    "fields": {
+      "number": 8,
+      "seats": 2,
+      "description": "Тихий столик в нише — для приватных разговоров"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 9,
+    "fields": {
+      "number": 9,
+      "seats": 4,
+      "description": "Столик на возвышении с отличным обзором зала"
+    }
+  },
+  {
+    "model": "booking.table",
+    "pk": 10,
+    "fields": {
+      "number": 10,
+      "seats": 4,
+      "description": "Классический столик в основном зале"
+    }
+  }
+]
