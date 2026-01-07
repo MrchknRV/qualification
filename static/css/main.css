@@ -181,7 +181,7 @@ header:hover {
 }
 
 .bg-hero-about {
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/about-hero.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/about-hero.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -197,7 +197,7 @@ header:hover {
 }
 
 .bg-menu-hero {
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/dishes/menu-hero.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/dishes/menu-hero.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -224,13 +224,13 @@ header:hover {
 }
 
 .bg-booking-hero {
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/booking-hero.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/booking-hero.jpg');
     background-size: cover;
     background-position: center;
 }
 
 .bg-booking-hero {
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/booking-hero.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/booking-hero.jpg');
     background-size: cover;
     background-position: center;
 }
@@ -264,8 +264,27 @@ form textarea {
     min-height: 120px;
     resize: vertical;
 }
+
 .fc-event {
     border-radius: 8px !important;
     padding: 4px 8px !important;
     font-size: 0.9rem;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: rgba(18, 18, 18, 0.9);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 16px;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+form input:focus, form select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    background-color: rgba(30, 30, 30, 0.9);
 }

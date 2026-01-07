@@ -1,8 +1,9 @@
 from datetime import date
 
+from django.contrib import messages
 from django.http import JsonResponse
 from django.views import View
-from django.views.generic import TemplateView, CreateView, ListView
+from django.views.generic import TemplateView, CreateView, ListView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
@@ -19,20 +20,19 @@ class BookingCreateView(SuccessMessageMixin, CreateView):
     success_message = "Ваша бронь успешно создана! Мы ждём вас в Senza Fretta."
 
     # mixins = [LoginRequiredMixin]
+
     def get_initial(self):
         initial = super().get_initial()
         if self.request.user.is_authenticated:
             initial['name'] = self.request.user.get_full_name() or self.request.user.username
             initial['email'] = self.request.user.email
 
-        # Предзаполнение из GET
         initial.update({
             'date': self.request.GET.get('date'),
             'time': self.request.GET.get('time'),
             'table': self.request.GET.get('table'),
         })
         return initial
-
 
     def form_valid(self, form):
         if self.request.user.is_authenticated:
@@ -92,3 +92,34 @@ class BookingSelectView(ListView):
         context['time_slots'] = [choice[0] for choice in Booking.TIME_SLOTS]
         context['today'] = date.today().isoformat()
         return context
+
+
+class BookingCabinetView(LoginRequiredMixin, ListView):
+    model = Booking
+    template_name = 'booking/cabinet.html'
+    context_object_name = 'bookings'
+
+    def get_queryset(self):
+        return Booking.objects.filter(user=self.request.user).order_by('-date', '-time')
+
+
+class BookingDeleteView(LoginRequiredMixin, DeleteView):
+    model = Booking
+    success_url = reverse_lazy('booking:cabinet')
+
+    def delete(self, request, *args, **kwargs):
+        booking = self.get_object()
+        if booking.user != request.user:
+            messages.error(request, "Вы не можете отменить чужую бронь.")
+            return self.success_url
+        messages.success(request, f"Бронь на {booking.date} в {booking.time} отменена.")
+        response = super().delete(request, *args, **kwargs)
+
+        send_mail(
+            'Бронь отменена',
+            f"Пользователь {booking.name} отменил бронь:\nСтолик {booking.table} на {booking.date} в {booking.time}",
+            'no-reply@senzafretta.ru',
+            ['admin@senzafretta.ru'],
+            fail_silently=True,
+        )
+        return response

@@ -18,13 +18,17 @@
                     class="nav-btn {% if request.resolver_match.url_name == 'about' %}active{% endif %}">О ресторане</a>
             </div>
             {% if user.is_authenticated %}
-            <div><a href="#"
-                    class="nav-btn {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Кабинет</a>
-            </div>
-            <div><a href="#" class="nav-btn ">Выйти</a></div>
+            <a href="{% url 'booking:cabinet' %}" class="nav-btn">Личный кабинет</a>
 
+            <form method="post" action="{% url 'accounts:logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-btn bg-transparent border-none cursor-pointer">
+                    Выйти ({{ user.email }})
+                </button>
+            </form>
             {% else %}
-            <div><a href="#" class="nav-btn nav-btn-filled">Войти</a></div>
+            <a href="{% url 'accounts:login' %}" class="nav-btn">Войти</a>
+            <a href="{% url 'accounts:register' %}" class="nav-btn nav-btn-filled">Регистрация</a>
             {% endif %}
         </div>
 
