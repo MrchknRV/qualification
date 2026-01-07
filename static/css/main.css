@@ -57,7 +57,7 @@ body {
     margin: 0 auto;
 }
 
-.bg-hero {
+.bg-home-hero {
     background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../img/hero2.jpg');
     background-size: cover;
     background-position: center;
@@ -175,9 +175,25 @@ header:hover {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    padding-top: 15px;
     padding-bottom: 15px;
     gap: 7px;
+    align-items: center;
+}
+
+
+.cart_obj{
+    display: flex;
+}
+
+.svg_cart {
+    width: 35px;
+    height: 35px;
+}
+
+
+
+.count_cart {
+    font-size: 29px;
 }
 
 .bg-hero-about {

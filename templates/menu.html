@@ -15,29 +15,36 @@
 <section class="py-24 bg-dark">
     <div class="container mx-auto px-8 max-w-7xl">
         {% if categories %}
-            {% for category in categories %}
-                <h2 class="text-5xl font-serif text-gold text-center mb-16">{{ category.name }}</h2>
-                <div class="grid md:grid-cols-3 gap-12 mb-32">
-                    {% for item in category.items.all %}
-                        {% if item.is_available %}
-                            <div class="dish-card">
-                                {% if item.image %}
-                                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="dish-img">
-                                {% else %}
-                                    <div class="dish-img bg-dark-secondary flex items-center justify-center text-gold/50 text-xl">Нет фото</div>
-                                {% endif %}
-                                <h3 class="text-2xl text-gold mt-6">{{ item.name }}</h3>
-                                {% if item.description %}
-                                    <p class="text-light/80 mt-4">{{ item.description }}</p>
-                                {% endif %}
-                                <p class="text-3xl text-gold mt-6">{{ item.price }} ₽</p>
-                            </div>
-                        {% endif %}
-                    {% endfor %}
+        {% for category in categories %}
+        <h2 class="text-5xl font-serif text-gold text-center mb-16">{{ category.name }}</h2>
+        <div class="grid md:grid-cols-3 gap-12 mb-32">
+            {% for item in category.items.all %}
+            {% if item.is_available %}
+            <div class="dish-card">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}" class="dish-img">
+                {% else %}
+                <div class="dish-img bg-dark-secondary flex items-center justify-center text-gold/50 text-xl">Нет фото
                 </div>
+                {% endif %}
+                <h3 class="text-2xl text-gold mt-6">{{ item.name }}</h3>
+                {% if item.description %}
+                <p class="text-light/80 mt-4">{{ item.description }}</p>
+                {% endif %}
+                <p class="text-3xl text-gold mt-6">{{ item.price }} ₽</p>
+            </div>
+            <form method="post" action="{% url 'orders:add_to_cart' item.id %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-primary px-8 py-3 text-lg mt-6">
+                    В корзину
+                </button>
+            </form>
+            {% endif %}
             {% endfor %}
+        </div>
+        {% endfor %}
         {% else %}
-            <p class="text-center text-3xl text-light/60 py-20">Меню временно недоступно. Скоро появятся блюда!</p>
+        <p class="text-center text-3xl text-light/60 py-20">Меню временно недоступно. Скоро появятся блюда!</p>
         {% endif %}
     </div>
 </section>

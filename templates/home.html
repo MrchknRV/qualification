@@ -1,16 +1,84 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Senza Fretta — Без суеты{% endblock %}
+
 {% block content %}
-<section class="bg-hero h-screen flex items-center justify-center text-center relative">
-    <div class="container mx-auto px-6 relative z-10">
+<section class="bg-home-hero h-screen flex items-center justify-center text-center relative">
+    <div class="container mx-auto px-8 relative z-10">
         <h1 class="hero-title text-gold">Senza Fretta</h1>
-        <p class="hero-subtitle text-light/90">Вкус, который не терпит суеты</p>
-        <div class="space-x-6 mt-10">
-            <a href="{% url 'booking:booking' %}" class="btn-outline">Забронировать столик</a>
-            <a href="{% url 'core:menu' %}" class="btn-outline">Посмотреть меню</a>
+        <p class="hero-subtitle">Вкус, который не терпит суеты</p>
+        <div class="space-x-6 mt-12">
+            <a href="{% url 'booking:booking' %}" class="btn-outline text-xl px-12 py-5">Забронировать столик</a>
+            <a href="{% url 'core:menu' %}" class="btn-primary text-xl px-12 py-5">Посмотреть меню</a>
         </div>
     </div>
-    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="absolute inset-0 bg-black/70"></div>
+</section>
+
+<section class="py-20 bg-dark">
+    <div class="container mx-auto px-8 max-w-6xl">
+        <div class="grid md:grid-cols-3 gap-12 mb-20">
+            <div class="text-center">
+                <h3 class="text-3xl font-serif text-gold mb-6">Итальянская кухня</h3>
+                <p class="text-light/80">Традиционные рецепты семьи Беллучи, передаваемые поколениями</p>
+            </div>
+            <div class="text-center">
+                <h3 class="text-3xl font-serif text-gold mb-6">Атмосфера</h3>
+                <p class="text-light/80">Уютный зал, мягкое освещение, живая музыка по вечерам</p>
+            </div>
+            <div class="text-center">
+                <h3 class="text-3xl font-serif text-gold mb-6">Сервис</h3>
+                <p class="text-light/80">Внимательное обслуживание и индивидуальный подход к каждому гостю</p>
+            </div>
+        </div>
+
+        <div class="bg-dark-secondary rounded-2xl border border-gold/20 p-12 text-center mb-20">
+            <h2 class="text-4xl font-serif text-gold mb-10">Контакты</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-lg">
+                <div>
+                    <p class="text-gold mb-2">Адрес</p>
+                    <p class="text-light/90">Гомель, Мазурова 4</p>
+                </div>
+                <div>
+                    <p class="text-gold mb-2">Телефон</p>
+                    <p class="text-light/90">+375 (29) 123-45-67</p>
+                </div>
+                <div>
+                    <p class="text-gold mb-2">Время работы</p>
+                    <p class="text-light/90">Ежедневно с 12:00 до 23:00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-dark-secondary rounded-2xl border border-gold/20 p-12 shadow-2xl">
+            <h2 class="text-4xl font-serif text-gold text-center mb-12">Обратная связь</h2>
+            <form method="post" class="max-w-3xl mx-auto space-y-10">
+                {% csrf_token %}
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Ваше имя</label>
+                        <input type="text" name="name" required
+                               class="w-full px-6 py-4 bg-dark/90 border border-gold/30 rounded-xl text-light focus:border-gold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Email или телефон</label>
+                        <input type="text" name="contact" required
+                               class="w-full px-6 py-4 bg-dark/90 border border-gold/30 rounded-xl text-light focus:border-gold focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gold text-xl mb-4">Сообщение</label>
+                    <textarea name="message" rows="6" required
+                              class="w-full px-6 py-4 bg-dark/90 border border-gold/30 rounded-xl text-light focus:border-gold focus:outline-none resize-none"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn-primary text-2xl px-16 py-6 hover:scale-105 transition">
+                        Отправить сообщение
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </section>
 {% endblock %}

@@ -11,7 +11,8 @@ dependencies = [
     "django (>=6.0,<7.0)",
     "psycopg2-binary (>=2.9.11,<3.0.0)",
     "python-dotenv (>=1.2.1,<2.0.0)",
-    "pillow (>=12.1.0,<13.0.0)"
+    "pillow (>=12.1.0,<13.0.0)",
+    "stripe (>=14.1.0,<15.0.0)"
 ]
 
 

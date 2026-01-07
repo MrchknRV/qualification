@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Корзина — Senza Fretta{% endblock %}
+
+{% block content %}
+<section class="py-20 bg-dark">
+    <div class="container mx-auto px-8 max-w-6xl">
+        <h1 class="text-5xl font-serif text-gold text-center mb-16">Ваша корзина</h1>
+
+        {% if cart_items %}
+        <div class="bg-dark-secondary rounded-2xl border border-gold/20 p-10">
+            <div class="space-y-8">
+                {% for item in cart_items %}
+                <div class="flex items-center justify-between border-b border-gold/10 pb-8">
+                    {% if item.image %}
+                    <img src="{{ item.image }}" alt="{{ item.name }}" class="w-32 h-32 object-cover rounded-xl">
+                    {% endif %}
+                    <div class="flex-1 ml-8">
+                        <h3 class="text-2xl text-gold">{{ item.name }}</h3>
+                        <p class="text-light/80 mt-2">{{ item.quantity }} × {{ item.price }} ₽</p>
+                    </div>
+                    <p class="text-2xl text-gold">{{ item.subtotal }} ₽</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-right mt-12">
+                <p class="text-3xl text-gold mb-8">Итого: {{ total }} ₽</p>
+                <div class="space-x-6">
+                    <a href="{% url 'orders:checkout' %}" class="btn-primary text-2xl px-16 py-6 inline-block">
+                        Оформить заказ
+                    </a>
+                    <form method="post" action="{% url 'orders:clear_cart' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-outline text-xl px-10 py-6"
+                                onclick="return confirm('Очистить корзину?')">
+                            Очистить корзину
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-center text-3xl text-light/70 py-20">Корзина пуста</p>
+        {% endif %}
+        <form method="post" action="{% url 'orders:create_checkout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary text-2xl px-16 py-6">
+                Оплатить через Stripe
+            </button>
+        </form>
+        <div class="text-center mt-12">
+            <a href="{% url 'core:menu' %}" class="btn-outline text-xl px-12 py-5">Вернуться в меню</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -11,4 +11,6 @@ urlpatterns = [
     path("about/", generic.TemplateView.as_view(template_name="about.html"), name="about"),
 
     path('accounts/', include('accounts.urls')),
+
+    path("orders/", include("orders.urls", namespace='orders')),
 ]
