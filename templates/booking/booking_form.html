@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Оформление брони — Senza Fretta{% endblock %}
+
+{% block content %}
+<section class="bg-booking-hero h-96 flex items-center justify-center text-center relative">
+    <div class="container mx-auto px-8 relative z-10">
+        <h1 class="hero-title text-gold">Оформление брони</h1>
+        <p class="hero-subtitle">Заполните данные для подтверждения</p>
+    </div>
+    <div class="absolute inset-0 bg-black/70"></div>
+</section>
+
+<section class="py-20 bg-dark">
+    <div class="container mx-auto px-8 max-w-4xl">
+        <div class="bg-dark-secondary rounded-2xl border border-gold/20 shadow-2xl p-10 md:p-16">
+            <form method="post" class="space-y-10">
+                {% csrf_token %}
+
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Дата</label>
+                        {{ form.date }}
+                    </div>
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Время</label>
+                        {{ form.time }}
+                    </div>
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Столик</label>
+                        {{ form.table }}
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Количество гостей</label>
+                        {{ form.guests }}
+                    </div>
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Ваше имя</label>
+                        {{ form.name }}
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Телефон</label>
+                        {{ form.phone }}
+                    </div>
+                    <div>
+                        <label class="block text-gold text-xl mb-4">Email</label>
+                        {{ form.email }}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gold text-xl mb-4">Комментарий (по желанию)</label>
+                    {{ form.comment }}
+                </div>
+
+                {% if form.non_field_errors %}
+                <div class="bg-red-900/50 border border-red-500 rounded-xl p-6 text-red-300">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="text-center mt-12">
+                    <button type="submit" class="btn-primary text-2xl px-16 py-6 hover:scale-105 transition">
+                        Подтвердить бронь
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

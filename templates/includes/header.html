@@ -8,18 +8,46 @@
             <div><a href="{% url 'home' %}"
                     class="nav-btn {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Главная</a>
             </div>
-            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'about' %}active{% endif %}">О ресторане</a></div>
-            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Меню</a></div>
-            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Бронирование</a></div>
+
+            <div><a href="{% url 'core:menu' %}"
+                    class="nav-btn {% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Меню</a></div>
+            <div><a href="{% url 'booking:booking' %}"
+                    class="nav-btn {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Бронирование</a>
+            </div>
+            <div><a href="{% url 'about' %}"
+                    class="nav-btn {% if request.resolver_match.url_name == 'about' %}active{% endif %}">О ресторане</a>
+            </div>
+
 
             {% if user.is_authenticated %}
-            <div><a href="#" class="nav-btn {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Кабинет</a></div>
-            <div><a href="#" class="nav-btn ">Выйти</a></div>
+            <a href="{% url 'booking:cabinet' %}" class="nav-btn">Личный кабинет</a>
 
+            <form method="post" action="{% url 'accounts:logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-btn bg-transparent border-none cursor-pointer hover:text-gold">
+                    Выйти ({{ user.email }})
+                </button>
+            </form>
             {% else %}
-            <div><a href="#" class="nav-btn nav-btn-filled">Войти</a></div>
+            <a href="{% url 'accounts:login' %}" class="nav-btn">Войти</a>
+            <a href="{% url 'accounts:register' %}" class="nav-btn nav-btn-filled">Регистрация</a>
             {% endif %}
+            <div class="cart_obj"><a href="{% url 'orders:cart' %}"
+                                     class="relative nav-btn flex items-center space-x-2">
+                <svg class="svg_cart w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                {% with cart_items=request.session.cart|length %}
+                {% if cart_items > 0 %}
+                <span class="count_cart absolute -top-2 -right-4 bg-gold text-dark text-sm font-bold rounded-full w-6 h-6 flex items-center justify-center">
+                    {{ cart_items }}
+                </span>
+                {% endif %}
+                {% endwith %}
+            </a></div>
         </div>
+
 
     </nav>
 </header>

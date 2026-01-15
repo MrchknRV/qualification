@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Вход — Senza Fretta{% endblock %}
+
+{% block content %}
+<section class="py-32 bg-dark min-h-screen flex items-center">
+    <div class="container mx-auto px-8 max-w-md">
+        <div class="bg-dark-secondary rounded-3xl border border-gold/20 shadow-2xl p-12 md:p-16">
+            <h1 class="text-5xl font-serif text-gold text-center mb-8">Добро пожаловать</h1>
+            <p class="text-light/80 text-center mb-12 text-lg">
+                Войдите в свой аккаунт
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="space-y-10">
+                    <div>
+                        <label class="block text-gold text-xl mb-4">{{ form.username.label }}</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                        <p class="text-red-400 text-sm mt-2">{{ form.username.errors|join:", " }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label class="block text-gold text-xl mb-4">{{ form.password.label }}</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                        <p class="text-red-400 text-sm mt-2">{{ form.password.errors|join:", " }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                <div class="bg-red-900/50 border border-red-500 rounded-xl p-6 text-red-300 mt-8">
+                    {{ form.non_field_errors|join:", " }}
+                </div>
+                {% endif %}
+
+                <div class="text-center mt-12">
+                    <button type="submit" class="btn-primary text-2xl px-16 py-6 hover:scale-105 transition transform">
+                        Войти
+                    </button>
+                </div>
+            </form>
+
+            <p class="text-center text-light/70 mt-10 text-lg">
+                Ещё нет аккаунта?
+                <a href="{% url 'accounts:register' %}"
+                   class="text-gold hover:underline font-medium">Зарегистрироваться</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

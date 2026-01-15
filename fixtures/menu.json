@@ -1,0 +1,84 @@
+[
+  {
+    "model": "core.category",
+    "pk": 1,
+    "fields": {
+      "name": "Антипасти",
+      "order": 10
+    }
+  },
+  {
+    "model": "core.category",
+    "pk": 2,
+    "fields": {
+      "name": "Паста",
+      "order": 20
+    }
+  },
+  {
+    "model": "core.category",
+    "pk": 3,
+    "fields": {
+      "name": "Пицца",
+      "order": 30
+    }
+  },
+  {
+    "model": "core.category",
+    "pk": 4,
+    "fields": {
+      "name": "Десерты",
+      "order": 40
+    }
+  },
+  {
+    "model": "core.menuitem",
+    "fields": {
+      "category": 2,
+      "name": "Лазанья «Senza Fretta»",
+      "description": "Легендарное блюдо бабушки Розы с соусом, томившимся 12 часов. Слои нежного теста, мясной рагу, бешамель и пармезан.",
+      "price": "2400.00",
+      "is_available": true
+    }
+  },
+  {
+    "model": "core.menuitem",
+    "fields": {
+      "category": 2,
+      "name": "Спагетти Карбонара",
+      "description": "Классика римской кухни: гуанчиале, пекорино романо, яйцо и свежемолотый перец.",
+      "price": "1800.00",
+      "is_available": true
+    }
+  },
+  {
+    "model": "core.menuitem",
+    "fields": {
+      "category": 3,
+      "name": "Пицца Маргарита",
+      "description": "Тонкое тесто, сан-марцано томаты, моцарелла ди буфала, свежий базилик и оливковое масло.",
+      "price": "1600.00",
+      "is_available": true
+    }
+  },
+  {
+    "model": "core.menuitem",
+    "fields": {
+      "category": 1,
+      "name": "Брускетта с просciutto",
+      "description": "Хрустящий хлеб, пармская ветчина, вяленые томаты, рукола и бальзамический крем.",
+      "price": "1200.00",
+      "is_available": true
+    }
+  },
+  {
+    "model": "core.menuitem",
+    "fields": {
+      "category": 4,
+      "name": "Тирамису",
+      "description": "Классический итальянский десерт: савоярди, пропитанные эспрессо, крем маскарпоне и какао.",
+      "price": "900.00",
+      "is_available": true
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-32 bg-dark text-center">
+    <div class="container mx-auto px-8">
+        <h1 class="text-6xl font-serif text-gold mb-8">Бронь подтверждена!</h1>
+        <p class="text-2xl text-light/90 mb-12">Мы ждём вас в Senza Fretta. Приятного отдыха!</p>
+        <a href="{% url 'home' %}" class="btn-primary text-xl px-10 py-4">На главную</a>
+    </div>
+</section>
+{% endblock %}
